@@ -4,7 +4,7 @@
 
 My personal portfolio page outlining my experience, my skills, my education, and how to get in contact with me.
 
-The site follows the system color scheme by default, with a light/dark toggle in the navigation that remembers your choice.
+The site defaults to light mode, with a light/dark toggle in the navigation that remembers your choice.
 
 ## Development
 

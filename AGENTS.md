@@ -24,7 +24,7 @@ Personal portfolio site for William Galvin: a single-page Next.js App Router app
 
 ## Theming and UI
 
-- Dark mode is class-based (`darkMode: "class"` in `tailwind.config.ts`). `src/app/layout.tsx` injects a blocking script that applies the stored/system theme; keep `suppressHydrationWarning` on `<html>`.
+- Dark mode is class-based (`darkMode: "class"` in `tailwind.config.ts`). `src/app/layout.tsx` injects a blocking script that applies the stored theme (default: light); keep `suppressHydrationWarning` on `<html>`.
 - `src/components/ThemeToggle.tsx` toggles `.dark` and stores `"light"`/`"dark"` in `localStorage.theme`. Do not move theme initialization into a client effect or the page will flash the wrong theme.
 - Use the semantic colors from `tailwind.config.ts` (`bg-canvas`, `bg-surface`, `bg-surface-muted`, `text-ink`, `text-muted`, `border-line`, `accent`) instead of raw `bg-white`/`text-neutral-*`, so new UI works in both themes. `shadow-hard` / `shadow-hard-sm` and `.page-grid` are shared visual primitives.
 - The swirl arrow is a black PNG; it uses `dark:invert`. New raster artwork with dark strokes needs an equivalent treatment.
