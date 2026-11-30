@@ -2,7 +2,7 @@
 
 import { FaGithub } from "react-icons/fa";
 import { motion } from "framer-motion";
-import { ProjectData } from "./sections/ProjectsSection";
+import type { ProjectData } from "./sections/ProjectsSection";
 import useScreen from "@/hooks/useScreen";
 import LinkButton from "./LinkButton";
 
@@ -24,14 +24,16 @@ const ProjectCard = ({ props }: { props: ProjectData }) => {
 
   return (
     <motion.div
-      className="relative flex flex-col justify-between border-2 border-black bg-white p-6 h-full"
+      className="relative flex h-full flex-col justify-between rounded-sm border-2 border-line bg-surface p-5 shadow-hard-sm transition-shadow hover:shadow-hard sm:p-6"
       whileHover={{
         borderRadius: "12px",
+        y: -2,
       }}
+      transition={{ duration: 0.2 }}
     >
       {category && !isMobile() && (
         <div
-          className="absolute border-2 border-black left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 px-3 py-[2px] text-xs rounded-full"
+          className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-line px-3 py-[2px] text-xs font-medium text-neutral-900"
           style={{
             backgroundColor: category.hex,
           }}
@@ -40,20 +42,22 @@ const ProjectCard = ({ props }: { props: ProjectData }) => {
         </div>
       )}
 
-      <div className="mb-12">
-        <span className="font-semibold mb-2">{props.title}</span>
-        <p className="text-neutral-700 max-w-[550px]">{props.description}</p>
+      <div className="mb-10">
+        <span className="mb-2 block font-semibold">{props.title}</span>
+        <p className="max-w-[550px] text-sm leading-relaxed text-muted sm:text-base">
+          {props.description}
+        </p>
       </div>
 
       <div>
-        <ul className="flex flex-wrap gap-2 mb-5">
+        <ul className="mb-5 flex flex-wrap gap-2">
           {props.tags.map((tag, i) => {
             return (
               <li
                 key={i}
-                className="border border-black rounded-full px-[11px] text-xs"
+                className="rounded-full border border-line/50 bg-surface-muted px-[11px] py-0.5 text-xs text-muted"
               >
-                <span>{tag}</span>
+                {tag}
               </li>
             );
           })}
@@ -63,10 +67,10 @@ const ProjectCard = ({ props }: { props: ProjectData }) => {
 
         {props.githubUrl && (
           <LinkButton href={props.githubUrl}>
-            <div className="flex items-center gap-x-3">
-              <FaGithub />
+            <span className="flex items-center gap-x-3">
+              <FaGithub aria-hidden="true" />
               GitHub
-            </div>
+            </span>
           </LinkButton>
         )}
       </div>

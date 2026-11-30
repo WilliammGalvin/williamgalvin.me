@@ -4,7 +4,6 @@ import { motion } from "framer-motion";
 import ProjectButton from "../ProjectButton";
 import NameCube from "../NameCube";
 import SectionWrapper from "../SectionWrapper";
-// import Link from "next/link";
 
 const HomeSection = ({
   changeLinkByTitle,
@@ -14,17 +13,8 @@ const HomeSection = ({
   isMobile: () => boolean;
 }) => {
   return (
-    <SectionWrapper className="flex justify-center gap-x-8">
-      <div className="relative w-full flex justify-center items-center gap-x-8 text-center md:text-left">
-        {/* {!isMobile() && (
-          <Link
-            href="https://cherry.williamgalvin.me/"
-            className="absolute right-6 bottom-6 px-6 py-2 rounded-lg bg-red-200 border-black border-2 hover:bg-red-300 ease-in-out duration-150"
-          >
-            🍒 Cherry Language
-          </Link>
-        )} */}
-
+    <SectionWrapper className="flex items-center justify-center px-5 sm:px-8">
+      <div className="relative flex w-full max-w-6xl flex-col items-center justify-center gap-y-10 text-center md:flex-row md:gap-x-8 md:text-left">
         <motion.div
           initial={{
             opacity: 0,
@@ -35,11 +25,11 @@ const HomeSection = ({
           transition={{
             duration: 0.5,
           }}
-          className="absolute-center size-[500px] sm:size-[600px] bg-white rounded-full z-0"
+          className="absolute-center z-0 size-[480px] rounded-full border border-line/10 bg-surface sm:size-[600px]"
         />
 
         <motion.div
-          className="z-10 relative"
+          className="relative z-10 max-w-[520px]"
           initial={{
             opacity: 0,
             x: -6,
@@ -53,47 +43,46 @@ const HomeSection = ({
             ease: "easeInOut",
           }}
         >
-          <h2 className="text-5xl sm:text-6xl font-semibold leading-[1.25]">
+          <h2 className="text-balance text-5xl font-semibold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
             Systems
             <br />
-            Developer.
+            Developer<span className="text-accent">.</span>
           </h2>
 
-          <h3 className="text-left mt-12 mb-1 font-semibold text-xl">
+          <h3 className="mt-10 text-lg font-semibold sm:mt-12 sm:text-xl">
             Hi, I&apos;m William 👋
           </h3>
 
-          <div className="text-left mb-12 text-base max-w-[300px] sm:max-w-[450px] space-y-3">
+          <div className="mx-auto mt-4 max-w-[480px] space-y-4 text-center text-sm leading-relaxed text-muted sm:text-base md:mx-0 md:text-left">
             <p>
-              Currently at <span className="font-semibold">RBC Capital Markets</span>, building tools for Canada&apos;s designated market-making desk.<br />
+              Currently at{" "}
+              <span className="font-semibold text-ink">
+                RBC Capital Markets
+              </span>
+              , building tools for Canada&apos;s designated market-making desk.
             </p>
+
             <div>
-              <p>
+              <p className="font-medium text-ink">
                 What I&apos;m passionate about:
               </p>
-              <ul className="list-disc ml-4 text-gray-800">
-                <li>
-                  <span>Trading systems</span><br />
-                </li>
-                <li>
-                  <span>Compilers and programming languages</span><br />
-                </li>
-                <li>
-                  <span>Performance optimization</span><br />
-                </li>
+              <ul className="mx-auto mt-2 inline-block list-disc space-y-1 pl-5 text-left marker:text-accent">
+                <li>Trading systems</li>
+                <li>Compilers and programming languages</li>
+                <li>Performance optimization</li>
               </ul>
             </div>
 
             <p>
               Available for{" "}
-              <span className="font-semibold">winter</span>
-              {" "}and{" "}
-              <span className="font-semibold">summer</span>
-              {" "}internships.
+              <span className="font-semibold text-ink">summer</span>{" "}
+              internships.
             </p>
           </div>
 
-          <ProjectButton goToProject={() => changeLinkByTitle("projects")} />
+          <div className="mt-8 flex justify-center md:justify-start">
+            <ProjectButton goToProject={() => changeLinkByTitle("projects")} />
+          </div>
         </motion.div>
 
         {!isMobile() && (
@@ -116,22 +105,7 @@ const HomeSection = ({
           </motion.div>
         )}
       </div>
-
-      {/* {isMobile() && <MobileFooterNote />} */}
     </SectionWrapper>
-  );
-};
-
-const MobileFooterNote = () => {
-  return (
-    <div
-      className="absolute left-1/2 -translate-x-1/2 -translate-y-full bg-white border border-black py-1 px-6 text-xs rounded-full whitespace-nowrap"
-      style={{
-        top: "calc(100% - 15px)",
-      }}
-    >
-      ⚠️ Portfolio better on full resolution!
-    </div>
   );
 };
 

@@ -48,14 +48,14 @@ const ProjectsSection = () => {
       }}
     >
       {hasError && (
-        <div className="flex justify-center pb-12">
-          <p className="border-2 border-black bg-white p-6 max-w-[500px] text-sm">
+        <div className="flex justify-center px-5 pb-16">
+          <p className="max-w-[500px] rounded-sm border-2 border-line bg-surface p-6 text-sm text-muted shadow-hard-sm">
             Projects couldn&apos;t load. They&apos;re all on{" "}
             <a
               href="https://github.com/WilliammGalvin"
               target="_blank"
               rel="noopener noreferrer"
-              className="underline"
+              className="font-medium text-ink underline decoration-accent decoration-2 underline-offset-4"
             >
               GitHub
             </a>{" "}
@@ -65,18 +65,19 @@ const ProjectsSection = () => {
       )}
 
       {!hasError && !projects && (
-        <div className="flex justify-center pb-12">
-          <span className="text-sm text-neutral-600">Loading projects…</span>
+        <div className="flex justify-center pb-16">
+          <span className="text-sm text-muted">Loading projects…</span>
         </div>
       )}
 
       {projects && (
         <div
-          className={`${isMobile() ? "mt-[125px]" : ""
-            } relative flex items-center justify-center pb-12`}
+          className={`mx-auto w-full max-w-6xl px-5 pb-16 sm:px-8 ${
+            isMobile() ? "mt-28" : ""
+          }`}
         >
-          <div className="relative mx-8">
-            <ul className="grid grid-flow-row sm:grid-cols-2 gap-x-4 gap-y-7">
+          <div className="relative">
+            <ul className="grid grid-flow-row gap-x-5 gap-y-7 sm:grid-cols-2">
               {projects.map((proj, i) => (
                 <li key={i}>
                   <ProjectCard props={{ ...proj }} />
@@ -86,7 +87,7 @@ const ProjectsSection = () => {
 
             <div
               aria-hidden="true"
-              className="absolute flex justify-end right-0 top-0"
+              className="absolute right-0 top-0 flex justify-end"
               style={{
                 transform: isMobile()
                   ? "translateY(calc(-1 * 100% - 15px))"
@@ -94,8 +95,9 @@ const ProjectsSection = () => {
               }}
             >
               <span
-                className={`${isMobile() ? "text-base" : "text-lg"
-                  } mr-[-10px] mt-[-27px] ${indieFlower.className}`}
+                className={`mr-[-10px] mt-[-27px] text-muted ${
+                  isMobile() ? "text-base" : "text-lg"
+                } ${indieFlower.className}`}
               >
                 Click me for
                 <br /> more info!
@@ -103,7 +105,9 @@ const ProjectsSection = () => {
               <Image
                 src={swirlArrow}
                 alt=""
-                className={isMobile() ? "size-[40px]" : "size-[65px]"}
+                className={`dark:invert ${
+                  isMobile() ? "size-[40px]" : "size-[65px]"
+                }`}
                 style={{
                   transform: isMobile()
                     ? "rotateY(180deg) rotateZ(50deg)"

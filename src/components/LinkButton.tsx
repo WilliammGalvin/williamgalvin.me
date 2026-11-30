@@ -29,12 +29,12 @@ const LinkButton = ({
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className={`border-2 border-black border-spacing-2 inline-flex text-sm sm:text-base rounded-xl pl-8 pr-4 py-1 items-center gap-x-6`}
+      className="inline-flex items-center gap-x-6 rounded-xl border-2 border-line bg-surface py-1.5 pl-7 pr-4 text-sm font-medium text-ink shadow-hard-sm transition-colors hover:bg-ink hover:text-canvas sm:text-base"
     >
       {children}
 
       <motion.div ref={scope}>
-        <FiArrowRight />
+        <FiArrowRight aria-hidden="true" />
       </motion.div>
     </Link>
   );

@@ -40,22 +40,25 @@ const LeadershipSection = () => {
       }}
       className="flex flex-col items-center"
     >
-      <div className="w-5/6 max-w-[975px] pb-12 grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
+      <div className="grid w-full max-w-[1000px] grid-cols-1 items-start gap-5 px-5 pb-16 sm:px-8 md:grid-cols-2">
         {entries.map((entry, i) => (
-          <article key={i} className="border-2 border-black bg-white p-6">
-            <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-y-1">
+          <article
+            key={i}
+            className="rounded-sm border-2 border-line bg-surface p-6 shadow-hard-sm"
+          >
+            <div className="flex flex-col gap-y-1 sm:flex-row sm:items-baseline sm:justify-between">
               <h3 className="font-semibold">{entry.role}</h3>
-              <span className="text-sm text-neutral-600 whitespace-nowrap">
+              <span className="whitespace-nowrap text-sm text-muted">
                 {entry.dates}
               </span>
             </div>
-            <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-y-1 mt-1 mb-4">
+            <div className="mb-5 mt-1 flex flex-col gap-y-1 sm:flex-row sm:items-baseline sm:justify-between">
               <span className="text-sm">{entry.org}</span>
-              <span className="text-sm text-neutral-600 whitespace-nowrap">
+              <span className="whitespace-nowrap text-sm text-muted">
                 {entry.location}
               </span>
             </div>
-            <ul className="space-y-2 text-sm leading-relaxed text-neutral-800 list-disc ml-4">
+            <ul className="ml-4 list-disc space-y-2 text-sm leading-relaxed text-muted marker:text-accent">
               {entry.points.map((point, i2) => (
                 <li key={i2}>{point}</li>
               ))}

@@ -15,25 +15,31 @@ const ContactCard = ({
   children?: React.ReactNode;
 }) => {
   return (
-    <div className="relative mx-8">
-      <div className="absolute inset-0 bg-neutral-200 z-0" />
+    <div className="relative mx-0 sm:mx-8">
+      <div
+        className="absolute inset-0 z-0 translate-x-1 translate-y-1 bg-surface-muted"
+        aria-hidden="true"
+      />
 
       <motion.div
         whileHover={{
-          transform: "rotateX(15deg) rotateY(5deg)",
+          transform: "rotateX(10deg) rotateY(3deg) translateY(-2px)",
         }}
+        transition={{ duration: 0.2 }}
       >
         <Link
           href={href}
           target="_blank"
           rel="noopener noreferrer"
-          className="relative flex items-center gap-x-5 border-2 border-black w-full px-6 py-4 z-10 bg-white"
+          className="relative z-10 flex items-center gap-x-5 border-2 border-line bg-surface px-6 py-4 text-ink"
         >
-          <span className="text-3xl">{icon}</span>
+          <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-surface-muted text-2xl text-accent">
+            {icon}
+          </span>
 
           <div className="flex flex-col">
             <span className="font-semibold">{title}</span>
-            <span className="text-neutral-700">{children}</span>
+            <span className="text-sm text-muted">{children}</span>
           </div>
         </Link>
       </motion.div>

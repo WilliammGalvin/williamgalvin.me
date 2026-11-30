@@ -9,35 +9,35 @@ const ContactSection = () => {
       title={{
         header: "Get in touch",
         description:
-          "I'm looking for Winter 2027 and Summer 2027 internships in systems and trading infrastructure. Email is the fastest way to reach me.",
+          "I'm looking for Summer 2027 internships in systems and trading infrastructure. Email is the fastest way to reach me.",
       }}
     >
-      <div className="flex flex-col items-center">
-        <div className="space-y-6 w-full max-w-[500px]">
+      <div className="flex w-full flex-col items-center px-5 pb-16 sm:px-0">
+        <div className="w-full max-w-[560px] space-y-5">
           <ContactCard
             title="Email"
-            icon={<FiMail />}
+            icon={<FiMail aria-hidden="true" />}
             href="mailto:liam.galvin@bell.net"
           >
             liam.galvin@bell.net
           </ContactCard>
           <ContactCard
             title="Resume"
-            icon={<FiFileText />}
+            icon={<FiFileText aria-hidden="true" />}
             href="/resume.pdf"
           >
             resume.pdf
           </ContactCard>
           <ContactCard
             title="LinkedIn"
-            icon={<FaLinkedin />}
+            icon={<FaLinkedin aria-hidden="true" />}
             href="https://www.linkedin.com/in/william-galvin-ba065b207/"
           >
             william-galvin
           </ContactCard>
           <ContactCard
             title="GitHub"
-            icon={<FaGithub />}
+            icon={<FaGithub aria-hidden="true" />}
             href="https://github.com/WilliammGalvin"
           >
             WilliammGalvin

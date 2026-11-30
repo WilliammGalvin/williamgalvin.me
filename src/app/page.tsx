@@ -57,7 +57,7 @@ export default function Home() {
 
   return (
     hasWindowSizeInitalized() && (
-      <main className="relative min-h-screen text-sm sm:text-base h-full bg-neutral-50 flex flex-col">
+      <main className="page-grid relative flex h-full min-h-screen flex-col bg-canvas text-sm text-ink sm:text-base">
         <Navbar
           links={getNavLinks()}
           {...{ isSelected, isMobile, changeLinkByIndex }}
@@ -78,7 +78,7 @@ export default function Home() {
               return (
                 <li
                   key={i}
-                  className="flex w-screen max-w-screen h-full overflow-y-scroll overflow-x-hidden"
+                  className="no-scrollbar flex h-full w-screen max-w-screen overflow-x-hidden overflow-y-auto"
                 >
                   {comp}
                 </li>

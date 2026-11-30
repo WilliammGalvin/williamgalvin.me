@@ -22,6 +22,13 @@ Personal portfolio site for William Galvin: a single-page Next.js App Router app
 - `page.tsx` gates rendering on `hasWindowSizeInitalized()`, so the page renders nothing server-side and stays blank until the client effect runs. Keep metadata/static content in `layout.tsx`; do not rely on SSR for section content.
 - Styling is Tailwind 3 plus `src/styles/globals.css`; the 3D name cube lives in `src/styles/cube.css`. Use the `@/*` alias for `src/*`.
 
+## Theming and UI
+
+- Dark mode is class-based (`darkMode: "class"` in `tailwind.config.ts`). `src/app/layout.tsx` injects a blocking script that applies the stored/system theme; keep `suppressHydrationWarning` on `<html>`.
+- `src/components/ThemeToggle.tsx` toggles `.dark` and stores `"light"`/`"dark"` in `localStorage.theme`. Do not move theme initialization into a client effect or the page will flash the wrong theme.
+- Use the semantic colors from `tailwind.config.ts` (`bg-canvas`, `bg-surface`, `bg-surface-muted`, `text-ink`, `text-muted`, `border-line`, `accent`) instead of raw `bg-white`/`text-neutral-*`, so new UI works in both themes. `shadow-hard` / `shadow-hard-sm` and `.page-grid` are shared visual primitives.
+- The swirl arrow is a black PNG; it uses `dark:invert`. New raster artwork with dark strokes needs an equivalent treatment.
+
 ## Content and data
 
 - Page copy is hardcoded inside the section components; there is no CMS.
@@ -29,3 +36,13 @@ Personal portfolio site for William Galvin: a single-page Next.js App Router app
 - A project's `category` must match an entry in `projectCategories` in `src/components/ProjectCard.tsx`; unknown values silently omit the category badge.
 - Static assets are in `public/` (`resume.pdf`, project/article JSON, `swirl_arrow.png`). References to the resume must stay `/resume.pdf`.
 - `next-env.d.ts` and `.next/` are generated and gitignored; don't edit or commit them.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+# This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->

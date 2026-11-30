@@ -58,40 +58,40 @@ const ExperienceSection = () => {
       }}
       className="flex flex-col items-center"
     >
-      <div className="w-5/6 max-w-[900px] pb-12 space-y-6">
+      <div className="w-full max-w-[900px] space-y-6 px-5 pb-16 sm:px-8">
         {roles.map((role, i) => (
           <article
             key={i}
-            className="border-2 border-black bg-white p-6 sm:p-8"
+            className="rounded-sm border-2 border-line bg-surface p-6 shadow-hard-sm sm:p-8"
           >
-            <header className="border-b-2 border-black pb-4 mb-6">
-              <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-y-1">
-                <h3 className="font-semibold text-lg">{role.title}</h3>
-                <span className="text-sm text-neutral-600 whitespace-nowrap">
+            <header className="mb-6 border-b-2 border-line/20 pb-5">
+              <div className="flex flex-col gap-y-1 sm:flex-row sm:items-baseline sm:justify-between">
+                <h3 className="text-lg font-semibold">{role.title}</h3>
+                <span className="whitespace-nowrap text-sm text-muted">
                   {role.dates}
                 </span>
               </div>
-              <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-y-1 mt-1">
+              <div className="mt-1 flex flex-col gap-y-1 sm:flex-row sm:items-baseline sm:justify-between">
                 <span className="text-base">
                   {role.org}
-                  <span className="text-neutral-600"> · {role.team}</span>
+                  <span className="text-muted"> · {role.team}</span>
                 </span>
-                <span className="text-sm text-neutral-600 whitespace-nowrap">
+                <span className="whitespace-nowrap text-sm text-muted">
                   {role.location}
                 </span>
               </div>
-              <p className="mt-3 text-sm italic text-neutral-700">
+              <p className="mt-4 text-sm italic leading-relaxed text-muted">
                 {role.context}
               </p>
             </header>
 
-            <ul className="space-y-5">
+            <ul className="space-y-6">
               {role.bullets.map((bullet, i2) => (
                 <li key={i2}>
-                  <span className="font-semibold block mb-1">
+                  <span className="mb-1 block font-semibold">
                     {bullet.heading}
                   </span>
-                  <p className="text-sm leading-relaxed text-neutral-800">
+                  <p className="text-sm leading-relaxed text-muted">
                     {bullet.body}
                   </p>
                 </li>

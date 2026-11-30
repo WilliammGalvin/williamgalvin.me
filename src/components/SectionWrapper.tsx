@@ -8,12 +8,18 @@ const SectionWrapper = ({
   title?: { header: string; description: string };
 }) => {
   return (
-    <div className={`relative flex-1 ${className}`}>
+    <div className={`relative flex-1 ${className ?? ""}`}>
       {title && (
-        <div className="text-center mt-12 mb-16 space-y-6 flex flex-col items-center">
-          <h2 className="font-semibold text-2xl sm:text-3xl">{title.header}</h2>
+        <div className="mx-auto flex max-w-3xl flex-col items-center px-5 pb-12 pt-14 text-center sm:px-8 sm:pb-16 sm:pt-20">
+          <span
+            className="mb-5 h-1 w-10 rounded-full bg-accent"
+            aria-hidden="true"
+          />
+          <h2 className="text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
+            {title.header}
+          </h2>
 
-          <p className="text-neutral-600 max-w-[300px] sm:max-w-[550px]">
+          <p className="mt-4 max-w-[560px] text-pretty text-sm leading-relaxed text-muted sm:text-base">
             {title.description}
           </p>
         </div>
