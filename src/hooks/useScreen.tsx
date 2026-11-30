@@ -1,6 +1,5 @@
 "use client";
 
-import assert from "assert";
 import { useEffect, useState } from "react";
 
 const useScreen = (mobileMaxSize?: number) => {
@@ -13,6 +12,10 @@ const useScreen = (mobileMaxSize?: number) => {
 
     handleWindowWidth();
     window.addEventListener("resize", handleWindowWidth);
+
+    return () => {
+      window.removeEventListener("resize", handleWindowWidth);
+    };
   }, []);
 
   const hasWindowSizeInitalized = (): boolean => {

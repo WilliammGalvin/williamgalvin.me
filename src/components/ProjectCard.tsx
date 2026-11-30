@@ -15,6 +15,7 @@ const projectCategories: { tag: string; title: string; hex: string }[] = [
   { tag: "desktop", title: "Desktop Application", hex: "#f1a7a3" },
   { tag: "go", title: "Go Development", hex: "#b3e5fc" },
   { tag: "java", title: "Java Development", hex: "#ffcc80" },
+  { tag: "other", title: "Other Development", hex: "#e0e0e0" },
 ];
 
 const ProjectCard = ({ props }: { props: ProjectData }) => {

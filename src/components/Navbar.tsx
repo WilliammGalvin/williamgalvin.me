@@ -39,6 +39,7 @@ const Navbar = ({
     <>
       <motion.div
         className="absolute top-0 left-0 w-screen h-screen bg-black z-10"
+        aria-hidden="true"
         animate={isDropdownOpen ? "dim" : "clear"}
         variants={backgroundScreenVariants}
         style={{
@@ -146,11 +147,17 @@ const MobileNavOptions = ({
 
   return (
     <>
-      <button onClick={toggleDropdown}>
+      <button
+        onClick={toggleDropdown}
+        aria-label="Toggle navigation menu"
+        aria-expanded={isDropdownOpen}
+        aria-controls="mobile-navigation"
+      >
         <FiMenu className="text-xl" />
       </button>
 
       <motion.ul
+        id="mobile-navigation"
         className="absolute top-full left-0 w-full p-6 bg-neutral-100 space-y-7 origin-top"
         animate={isDropdownOpen ? "open" : "closed"}
         variants={dropdownVariants}

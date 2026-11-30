@@ -21,7 +21,7 @@ const ArticlesSection = () => {
 
   useEffect(() => {
     const fetchArticles = async () => {
-      await fetch("./medium_articles.json")
+      await fetch("/medium_articles.json")
         .then((res) => res.json())
         .then((data) => setArticles(data))
         .catch((err) => {
@@ -43,7 +43,11 @@ const ArticlesSection = () => {
     >
       {!isMobile() ? (
         <div className="flex justify-center mb-6">
-          <Link href="https://medium.com/@williammgalvin" target="_blank">
+          <Link
+            href="https://medium.com/@williammgalvin"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             <AllArticleButtonContent />
           </Link>
         </div>
@@ -51,6 +55,7 @@ const ArticlesSection = () => {
         <Link
           href="https://medium.com/@williammgalvin"
           target="_blank"
+          rel="noopener noreferrer"
           className="absolute left-1/2 -translate-x-1/2 bottom-5"
         >
           <AllArticleButtonContent />
@@ -84,7 +89,7 @@ const ArticleBlock = ({ article }: { article: Article }) => {
   const { title, description, read_time, link } = article;
 
   return (
-    <Link href={link} target="_blank">
+    <Link href={link} target="_blank" rel="noopener noreferrer">
       <motion.div
         className="relative p-4 border-2 border-black bg-white inline-flex flex-col gap-y-12 w-full h-full justify-between"
         whileHover={{

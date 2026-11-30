@@ -28,6 +28,7 @@ const LinkButton = ({
       }}
       href={href}
       target="_blank"
+      rel="noopener noreferrer"
       className={`border-2 border-black border-spacing-2 inline-flex text-sm sm:text-base rounded-xl pl-8 pr-4 py-1 items-center gap-x-6`}
     >
       {children}
