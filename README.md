@@ -21,5 +21,22 @@ Other commands:
 - `npm run typecheck` — generate Next.js types and run `tsc --noEmit`
 - `npm run build` — production build
 - `npm start` — serve the production build
+- `npm test` — Playwright end-to-end tests
+
+## Tests
+
+Install the Chromium test browser once:
+
+```bash
+npx playwright install chromium
+```
+
+Then run the suite:
+
+```bash
+npm test
+```
+
+Playwright starts the Next.js dev server automatically on `http://localhost:3000` (or reuses an existing one).
 
 Projects and articles are loaded from `public/projects.json` and `public/medium_articles.json`; page content lives in `src/components/sections/`.
