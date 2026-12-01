@@ -20,7 +20,7 @@ Personal portfolio site for William Galvin: a single-page Next.js App Router app
 - `src/components/sections/*` are page panels; `src/components/*` holds shared UI. `src/hooks/useNav.tsx` owns selection, history/hash sync, and last-selected state.
 - `changeLinkByTitle` updates the URL hash via `pushState` and matches titles case-insensitively; section titles must match the `linkTitles` entries.
 - Responsive behavior is CSS-driven (`min-[800px]` nav/hero, `max-[1379px]` project note, `max-[375px]` details). Avoid adding a client-only viewport hook; there was one before and it broke SSR.
-- Styling is Tailwind 3 plus `src/styles/globals.css`; the 3D name cube lives in `src/styles/cube.css`. Use the `@/*` alias for `src/*`.
+- Styling is Tailwind 3 plus `src/styles/globals.css`. The home identity panel uses ASCII art with a scanline overlay. Use the `@/*` alias for `src/*`.
 
 ## Theming and UI
 

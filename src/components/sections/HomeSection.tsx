@@ -3,9 +3,17 @@
 import { motion } from "framer-motion";
 import { FiArrowRight } from "react-icons/fi";
 import ProjectButton from "../ProjectButton";
-import NameCube from "../NameCube";
 import SectionWrapper from "../SectionWrapper";
 
+const asciiCoffee = `⠀⠀⠀⢀⣠⡤⠶⠒⣒⣚⣛⣿⣿⣿⣿⣟⣒⠶⢶⣦⣤⡀⠀⠀⠀⠀
+⠀⠀⠀⠸⢧⣶⣾⣿⣿⣿⣿⣿⣿⣶⡶⠆⠈⢙⣻⣐⣦⠿⣀⣀⣀⠀
+⠀⠀⠀⢰⡀⠀⠈⠉⠉⠉⠛⠛⠛⠛⠛⠋⠹⣟⣛⡂⠀⢰⠤⠕⢜⣳
+⠀⠀⠀⢸⠁⡀⠀⠀⠀⠀⠀⠀⠀⠀⠁⠢⡀⠒⣺⢃⢰⡾⠀⠀⣶⣿
+⠀⠀⠀⠀⣶⢡⢀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠁⢌⣣⠇⣀⢎⡼⠃
+⠀⣀⠤⣐⠺⣧⢊⠆⠀⠀⠀⠀⠀⠀⠀⢀⣇⣠⢊⡾⡟⣩⡶⣋⠁⠀
+⡎⢰⠉⠀⠀⠘⢆⠪⠀⠀⠀⠀⠀⠀⣠⣾⡟⢁⣿⠏⡡⠀⢩⡂⣷⠀
+⠈⠒⠷⣶⣽⣶⡶⢬⣔⣂⣠⣤⣶⣶⣶⣄⣐⣮⠤⠶⢞⣛⡽⠚⠁⠀
+⠀⠀⠀⠈⠑⠋⠭⠔⠒⣶⣿⣒⣚⣛⣛⣛⡒⠾⠿⠟⠛⠉⠀⠀⠀⠀`;
 const HomeSection = ({
   changeLinkByTitle,
 }: {
@@ -106,19 +114,24 @@ const HomeSection = ({
           </div>
 
           <div
-            className="relative h-[280px] overflow-hidden border-b-2 border-line/20 bg-surface-muted"
+            className="ascii-screen relative flex h-[280px] items-center justify-center overflow-hidden border-b-2 border-line/20 bg-surface-muted"
             aria-hidden="true"
           >
             <div className="project-cover-grid absolute inset-0 opacity-50" />
-            <div className="absolute left-1/2 top-1/2 size-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/10 blur-3xl" />
-            <span className="absolute left-4 top-4 font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
-              Identity / 001
+            <div className="absolute left-1/2 top-1/2 size-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/15 blur-3xl" />
+            <pre
+              className="relative select-none text-center font-mono text-[13px] leading-[1.1] text-accent sm:text-[17px]"
+              style={{
+                filter: "drop-shadow(0 0 12px rgb(var(--accent) / 0.3))",
+              }}
+            >
+              {asciiCoffee}
+            </pre>
+            <span className="absolute bottom-3 left-4 font-mono text-[9px] uppercase tracking-[0.2em] text-muted">
+              always brewing
             </span>
-            <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 scale-[0.62]">
-              <NameCube />
-            </div>
-            <span className="absolute bottom-3 right-4 font-mono text-[10px] text-muted">
-              WILLIAM GALVIN
+            <span className="absolute bottom-2 right-4 animate-pulse font-mono text-sm text-accent">
+              _
             </span>
           </div>
 
