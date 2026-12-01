@@ -37,6 +37,6 @@ Then run the suite:
 npm test
 ```
 
-Playwright starts the Next.js dev server automatically on `http://localhost:3000` (or reuses an existing one).
+Playwright starts its own Next.js dev server on `http://localhost:3100`.
 
 Projects and articles are imported at build time from `public/projects.json` and `public/medium_articles.json`; page content lives in `src/components/sections/`. CI runs lint, typecheck, Playwright, and build via `.github/workflows/ci.yml`.

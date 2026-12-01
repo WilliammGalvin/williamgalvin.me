@@ -9,7 +9,7 @@ Personal portfolio site for William Galvin: a single-page Next.js App Router app
 - Full verification: `npm run build` (Next 16 / Turbopack; runs its own TypeScript check)
 - Focused typecheck: `npm run typecheck` (`next typegen` then `tsc`; works on a fresh clone)
 - Lint: `npm run lint` (ESLint 9 flat config in `eslint.config.mjs`; `.eslintrc.json` is obsolete)
-- Tests: `npm test` (Playwright; specs in `tests/portfolio.spec.ts`, config auto-starts dev on `localhost:3000`). First run needs `npx playwright install chromium`.
+- Tests: `npm test` (Playwright; specs in `tests/portfolio.spec.ts`, config auto-starts dev on `localhost:3100`). First run needs `npx playwright install chromium`.
 - CI: `.github/workflows/ci.yml` runs install, lint, typecheck, Playwright, and build on `main`, `develop`, and PRs.
 
 ## Architecture

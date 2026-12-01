@@ -130,6 +130,26 @@ test("removes inactive panels from the tab order", async ({ page }) => {
   await expect(panels.nth(1)).toHaveAttribute("aria-hidden", "false");
 });
 
+test("home surfaces selected work and the contact CTA", async ({ page }) => {
+  await openHome(page);
+
+  await expect(
+    page.getByRole("heading", { name: "Things I've built", exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: /ull-benchmarking/ }),
+  ).toHaveAttribute("target", "_blank");
+
+  await page.getByRole("link", { name: "Get in touch", exact: true }).click();
+
+  await expect(
+    navigation(page).getByRole("link", { name: "Contact", exact: true }),
+  ).toHaveAttribute("aria-current", "page");
+  await expect(
+    page.getByRole("heading", { name: "Get in touch", exact: true }),
+  ).toBeInViewport();
+});
+
 test("hero button navigates to projects", async ({ page }) => {
   await openHome(page);
 
@@ -154,11 +174,13 @@ test("loads projects, maps categories, and centers the grid", async ({
     page.getByRole("heading", { name: "What I've made", exact: true }),
   ).toBeInViewport();
 
+  const grid = page.locator("ul.grid-flow-row");
+
   await expect(
-    page.getByText("ull-benchmarking", { exact: true }),
+    grid.getByText("ull-benchmarking", { exact: true }),
   ).toBeVisible();
   await expect(
-    page.getByText("Other Development", { exact: true }),
+    grid.getByText("Other Development", { exact: true }),
   ).toBeVisible();
 
   const githubLink = page.getByRole("link", { name: /GitHub/ }).first();
@@ -166,7 +188,6 @@ test("loads projects, maps categories, and centers the grid", async ({
   await expect(githubLink).toHaveAttribute("target", "_blank");
   await expect(githubLink).toHaveAttribute("rel", "noopener noreferrer");
 
-  const grid = page.locator("ul.grid-flow-row");
   const box = await grid.boundingBox();
   const viewport = page.viewportSize();
 
