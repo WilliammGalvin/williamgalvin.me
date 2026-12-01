@@ -19,10 +19,10 @@ const ThemeToggle = () => {
       onClick={toggleTheme}
       aria-label="Toggle color theme"
       title="Toggle color theme"
-      className="flex size-8 items-center justify-center rounded-full text-muted transition-colors hover:bg-surface-muted hover:text-ink"
+      className="flex size-10 items-center justify-center rounded-full bg-surface-muted text-muted transition-colors hover:bg-surface hover:text-ink min-[800px]:size-8 min-[800px]:bg-transparent min-[800px]:hover:bg-surface-muted"
     >
-      <FiMoon className="text-sm dark:hidden" aria-hidden="true" />
-      <FiSun className="hidden text-sm dark:block" aria-hidden="true" />
+      <FiMoon className="text-base dark:hidden min-[800px]:text-sm" aria-hidden="true" />
+      <FiSun className="hidden text-base dark:block min-[800px]:text-sm" aria-hidden="true" />
     </button>
   );
 };

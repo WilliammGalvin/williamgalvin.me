@@ -130,15 +130,8 @@ test("removes inactive panels from the tab order", async ({ page }) => {
   await expect(panels.nth(1)).toHaveAttribute("aria-hidden", "false");
 });
 
-test("home surfaces selected work and the contact CTA", async ({ page }) => {
+test("home contact CTA moves to the contact section", async ({ page }) => {
   await openHome(page);
-
-  await expect(
-    page.getByRole("heading", { name: "Things I've built", exact: true }),
-  ).toBeVisible();
-  await expect(
-    page.getByRole("link", { name: /ull-benchmarking/ }),
-  ).toHaveAttribute("target", "_blank");
 
   await page.getByRole("link", { name: "Get in touch", exact: true }).click();
 

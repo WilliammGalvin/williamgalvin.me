@@ -62,14 +62,20 @@ const Navbar = ({
               changeLinkByIndex(0);
             }}
             aria-current={isSelected(0) ? "page" : undefined}
-            className="col-start-1 justify-self-start text-base font-semibold tracking-tight transition-colors hover:text-accent"
+            aria-label="William Galvin — home"
+            className="col-start-1 justify-self-start transition-colors hover:text-accent"
           >
-            William Galvin
+            <span className="block text-[15px] font-semibold leading-none tracking-tight">
+              William Galvin
+            </span>
+            <span className="mt-1.5 block font-mono text-[8px] uppercase tracking-[0.22em] text-muted min-[800px]:hidden">
+              Systems Developer
+            </span>
           </a>
 
           <FullNavOptions {...{ links, changeLinkByIndex, isSelected }} />
 
-          <div className="col-start-3 flex items-center justify-self-end gap-x-1">
+          <div className="col-start-3 flex items-center justify-self-end gap-x-2">
             <ThemeToggle />
             <div className="min-[800px]:hidden">
               <MobileNavOptions
@@ -192,7 +198,7 @@ const MobileNavOptions = ({
         aria-label="Toggle navigation menu"
         aria-expanded={isDropdownOpen}
         aria-controls="mobile-navigation"
-        className="flex size-10 items-center justify-center rounded-full border-2 border-line bg-surface text-ink transition-colors hover:bg-surface-muted"
+        className="flex size-10 items-center justify-center rounded-full bg-surface-muted text-ink transition-colors hover:bg-surface"
       >
         <FiMenu className="text-lg" aria-hidden="true" />
       </button>
