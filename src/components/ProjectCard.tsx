@@ -3,7 +3,6 @@
 import { FaGithub } from "react-icons/fa";
 import { motion } from "framer-motion";
 import type { ProjectData } from "./sections/ProjectsSection";
-import useScreen from "@/hooks/useScreen";
 import LinkButton from "./LinkButton";
 
 const projectCategories: { tag: string; title: string; hex: string }[] = [
@@ -18,8 +17,20 @@ const projectCategories: { tag: string; title: string; hex: string }[] = [
   { tag: "other", title: "Other Development", hex: "#e0e0e0" },
 ];
 
+const getInitials = (title: string) => {
+  const initials = title
+    .replace(/[^a-zA-Z0-9 ]/g, " ")
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((word) => word[0])
+    .join("")
+    .slice(0, 3)
+    .toUpperCase();
+
+  return initials || title.slice(0, 2).toUpperCase();
+};
+
 const ProjectCard = ({ props }: { props: ProjectData }) => {
-  const { isMobile } = useScreen(375);
   const category = projectCategories.find((c) => c.tag === props.category);
 
   return (
@@ -31,30 +42,39 @@ const ProjectCard = ({ props }: { props: ProjectData }) => {
       }}
       transition={{ duration: 0.2 }}
     >
-      {category && !isMobile() && (
+      <div>
         <div
-          className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-line px-3 py-[2px] text-xs font-medium text-neutral-900"
-          style={{
-            backgroundColor: category.hex,
-          }}
+          className="project-cover relative mb-5 h-24 overflow-hidden border border-line/20 bg-surface-muted"
+          aria-hidden="true"
         >
-          {category.title}
+          <div className="project-cover-grid absolute inset-0" />
+          <div
+            className="absolute -right-6 -top-12 size-32 rounded-full opacity-60 blur-2xl"
+            style={{ backgroundColor: category?.hex ?? "#d4d4d4" }}
+          />
+          <span className="absolute left-3 top-3 font-mono text-[9px] uppercase tracking-[0.18em] text-muted">
+            {category?.title ?? "Project"}
+          </span>
+          <span className="absolute bottom-2 left-3 font-mono text-2xl font-semibold leading-none tracking-tighter text-ink/70">
+            {getInitials(props.title)}
+          </span>
+          <span className="absolute bottom-2 right-3 font-mono text-xs text-muted">
+            ↗
+          </span>
         </div>
-      )}
 
-      <div className="mb-10">
         <span className="mb-2 block font-semibold">{props.title}</span>
         <p className="max-w-[550px] text-sm leading-relaxed text-muted sm:text-base">
           {props.description}
         </p>
       </div>
 
-      <div>
+      <div className="mt-8">
         <ul className="mb-5 flex flex-wrap gap-2">
-          {props.tags.map((tag, i) => {
+          {props.tags.map((tag) => {
             return (
               <li
-                key={i}
+                key={tag}
                 className="rounded-full border border-line/50 bg-surface-muted px-[11px] py-0.5 text-xs text-muted"
               >
                 {tag}

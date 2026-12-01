@@ -34,6 +34,7 @@ const LeadershipSection = () => {
   return (
     <SectionWrapper
       title={{
+        eyebrow: "04 / Leadership",
         header: "Leadership",
         description:
           "Events and communities I've built and helped run at Sheridan.",

@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import SectionWrapper from "../SectionWrapper";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { BiBook } from "react-icons/bi";
+import articleData from "../../../public/medium_articles.json";
 
 type Article = {
   title: string;
@@ -13,27 +13,13 @@ type Article = {
   link: string;
 };
 
+const articles: Article[] = articleData;
+
 const ArticlesSection = () => {
-  const [articles, setArticles] = useState<Article[] | null>(null);
-  const [articleLoadErr, setArticleLoadErr] = useState<boolean>(false);
-
-  useEffect(() => {
-    const fetchArticles = async () => {
-      await fetch("/medium_articles.json")
-        .then((res) => res.json())
-        .then((data) => setArticles(data))
-        .catch((err) => {
-          setArticleLoadErr(true);
-          console.error("Error fetching articles", err);
-        });
-    };
-
-    fetchArticles();
-  }, []);
-
   return (
     <SectionWrapper
       title={{
+        eyebrow: "05 / Articles",
         header: "Medium articles",
         description:
           "Below are research articles that I've written about various computer science topics.",
@@ -49,25 +35,17 @@ const ArticlesSection = () => {
         </Link>
       </div>
 
-      {articles == null || articleLoadErr ? (
-        <div className="flex flex-1 items-center justify-center">
-          <span className="text-sm text-muted">
-            {articleLoadErr ? "Error loading articles." : "Loading…"}
-          </span>
-        </div>
-      ) : (
-        <div className="flex flex-1 justify-center px-5 pb-16 sm:px-8">
-          <ul className="grid w-full max-w-4xl grid-cols-1 gap-5 sm:grid-cols-2">
-            {articles.map((article, i) => {
-              return (
-                <li key={i}>
-                  <ArticleBlock article={article} />
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      )}
+      <div className="flex flex-1 justify-center px-5 pb-16 sm:px-8">
+        <ul className="grid w-full max-w-4xl grid-cols-1 gap-5 sm:grid-cols-2">
+          {articles.map((article) => {
+            return (
+              <li key={article.link}>
+                <ArticleBlock article={article} />
+              </li>
+            );
+          })}
+        </ul>
+      </div>
     </SectionWrapper>
   );
 };

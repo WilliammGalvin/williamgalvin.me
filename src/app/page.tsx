@@ -9,20 +9,19 @@ import ProjectsSection from "@/components/sections/ProjectsSection";
 import ExperienceSection from "@/components/sections/ExperienceSection";
 import LeadershipSection from "@/components/sections/LeadershipSection";
 import useNav from "@/hooks/useNav";
-import useScreen from "@/hooks/useScreen";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
+
+const linkTitles: string[] = [
+  "Home",
+  "Experience",
+  "About",
+  "Leadership",
+  "Articles",
+  "Projects",
+  "Contact",
+];
 
 export default function Home() {
-  const linkTitles: string[] = [
-    "Home",
-    "Experience",
-    "About",
-    "Leadership",
-    "Articles",
-    "Projects",
-    "Contact",
-  ];
-
   const {
     isSelected,
     getCurrentLinkIndex,
@@ -31,10 +30,10 @@ export default function Home() {
     changeLinkByTitle,
   } = useNav(linkTitles);
 
-  const { hasWindowSizeInitalized, isMobile } = useScreen(800);
+  const shouldReduceMotion = useReducedMotion();
 
   const linkComponents: React.ReactNode[] = [
-    <HomeSection key="home" {...{ changeLinkByTitle, isMobile }} />,
+    <HomeSection key="home" {...{ changeLinkByTitle }} />,
     <ExperienceSection key="experience" />,
     <AboutSection key="about" />,
     <LeadershipSection key="leadership" />,
@@ -45,7 +44,11 @@ export default function Home() {
 
   const getNavLinks = (): NavLinks => {
     return linkTitles.map((linkTitle, i) => {
-      return { title: linkTitle, component: linkComponents[i] };
+      return {
+        title: linkTitle,
+        href: `#${linkTitle.toLowerCase()}`,
+        component: linkComponents[i],
+      };
     });
   };
 
@@ -56,37 +59,49 @@ export default function Home() {
   };
 
   return (
-    hasWindowSizeInitalized() && (
-      <main className="page-grid relative flex h-full min-h-screen flex-col bg-canvas text-sm text-ink sm:text-base">
-        <Navbar
-          links={getNavLinks()}
-          {...{ isSelected, isMobile, changeLinkByIndex }}
-        />
+    <main className="page-grid relative flex min-h-dvh flex-col bg-canvas text-sm text-ink sm:text-base">
+      <Navbar
+        links={getNavLinks()}
+        {...{ isSelected, changeLinkByIndex }}
+      />
 
-        <div className="flex-1 relative overflow-x-hidden">
-          <motion.ul
-            className="absolute inset-0 max-h-full grid grid-flow-col"
-            animate={{
-              transform: `translateX(-${getCurrentLinkIndex() * 100}vw)`,
-            }}
-            transition={{
-              duration: getSectionAnimationDuration(),
-              ease: "circInOut",
-            }}
-          >
-            {linkComponents.map((comp, i) => {
-              return (
-                <li
-                  key={i}
-                  className="no-scrollbar flex h-full w-screen max-w-screen overflow-x-hidden overflow-y-auto"
-                >
-                  {comp}
-                </li>
-              );
-            })}
-          </motion.ul>
-        </div>
-      </main>
-    )
+      <div className="relative flex-1 overflow-x-hidden">
+        <motion.ul
+          className="absolute inset-0 grid max-h-full grid-flow-col"
+          animate={{
+            transform: `translateX(-${getCurrentLinkIndex() * 100}vw)`,
+          }}
+          transition={{
+            duration: shouldReduceMotion ? 0 : getSectionAnimationDuration(),
+            ease: "circInOut",
+          }}
+        >
+          {linkComponents.map((comp, i) => {
+            const isActive = i === getCurrentLinkIndex();
+
+            return (
+              <li
+                key={i}
+                id={linkTitles[i].toLowerCase()}
+                aria-hidden={!isActive}
+                ref={(node) => {
+                  if (!node) return;
+                  if (isActive) node.removeAttribute("inert");
+                  else node.setAttribute("inert", "");
+                }}
+                className="no-scrollbar flex h-full w-screen max-w-screen overflow-x-hidden overflow-y-auto"
+              >
+                {comp}
+              </li>
+            );
+          })}
+        </motion.ul>
+
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-16 bg-gradient-to-t from-canvas via-canvas/60 to-transparent min-[800px]:hidden"
+        />
+      </div>
+    </main>
   );
 }

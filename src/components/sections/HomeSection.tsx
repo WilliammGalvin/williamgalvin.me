@@ -7,14 +7,12 @@ import SectionWrapper from "../SectionWrapper";
 
 const HomeSection = ({
   changeLinkByTitle,
-  isMobile,
 }: {
   changeLinkByTitle: (title: string) => void;
-  isMobile: () => boolean;
 }) => {
   return (
     <SectionWrapper className="flex items-center justify-center px-5 sm:px-8">
-      <div className="relative flex w-full max-w-6xl flex-col items-center justify-center gap-y-10 text-center md:flex-row md:gap-x-8 md:text-left">
+      <div className="relative flex w-full max-w-6xl flex-col items-center justify-center gap-y-10 text-center min-[800px]:flex-row min-[800px]:gap-x-8 min-[800px]:text-left">
         <motion.div
           initial={{
             opacity: 0,
@@ -29,7 +27,7 @@ const HomeSection = ({
         />
 
         <motion.div
-          className="relative z-10 max-w-[520px]"
+          className="relative z-10 max-w-[540px]"
           initial={{
             opacity: 0,
             x: -6,
@@ -43,6 +41,11 @@ const HomeSection = ({
             ease: "easeInOut",
           }}
         >
+          <p className="mb-5 flex items-center justify-center gap-2 font-mono text-[10px] uppercase tracking-[0.28em] text-muted min-[800px]:justify-start">
+            <span className="size-1.5 rounded-full bg-accent" />
+            Systems / Trading / Compilers
+          </p>
+
           <h2 className="text-balance text-5xl font-semibold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
             Systems
             <br />
@@ -53,7 +56,7 @@ const HomeSection = ({
             Hi, I&apos;m William 👋
           </h3>
 
-          <div className="mx-auto mt-4 max-w-[480px] space-y-4 text-center text-sm leading-relaxed text-muted sm:text-base md:mx-0 md:text-left">
+          <div className="mx-auto mt-4 max-w-[480px] space-y-4 text-center text-sm leading-relaxed text-muted sm:text-base min-[800px]:mx-0 min-[800px]:text-left">
             <p>
               Currently at{" "}
               <span className="font-semibold text-ink">
@@ -73,19 +76,18 @@ const HomeSection = ({
               </ul>
             </div>
 
-            <p>
-              Available for{" "}
-              <span className="font-semibold text-ink">summer</span>{" "}
-              internships.
-            </p>
+            <div className="inline-flex items-center gap-2 rounded-full border border-line/20 bg-surface px-3.5 py-1.5 text-xs font-medium text-muted">
+              <span className="size-1.5 rounded-full bg-accent" />
+              Open to Summer 2027 internships
+            </div>
           </div>
 
-          <div className="mt-8 flex justify-center md:justify-start">
+          <div className="mt-8 flex justify-center min-[800px]:justify-start">
             <ProjectButton goToProject={() => changeLinkByTitle("projects")} />
           </div>
         </motion.div>
 
-        {!isMobile() && (
+        <div className="hidden min-[800px]:block" aria-hidden="true">
           <motion.div
             className="cube-container relative"
             initial={{
@@ -103,7 +105,7 @@ const HomeSection = ({
               <NameCube />
             </div>
           </motion.div>
-        )}
+        </div>
       </div>
     </SectionWrapper>
   );

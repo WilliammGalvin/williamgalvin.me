@@ -44,6 +44,7 @@ const AboutSection = () => {
   return (
     <SectionWrapper
       title={{
+        eyebrow: "03 / Background",
         header: "Background",
         description:
           "Where I study, what I've worked with, and what I'm available for.",

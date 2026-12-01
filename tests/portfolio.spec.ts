@@ -11,13 +11,13 @@ async function openHome(page: Page) {
 }
 
 async function goToSection(page: Page, title: string) {
-  const button = navigation(page).getByRole("button", {
+  const link = navigation(page).getByRole("link", {
     name: title,
     exact: true,
   });
 
-  await button.click();
-  await expect(button).toHaveAttribute("aria-current", "page");
+  await link.click();
+  await expect(link).toHaveAttribute("aria-current", "page");
 }
 
 test.describe("default theme", () => {
@@ -33,7 +33,9 @@ test.describe("default theme", () => {
       .poll(() => page.evaluate(() => localStorage.getItem("theme")))
       .toBeNull();
     await expect(
-      page.getByText(/Available for\s+summer\s+internships\./),
+      page.getByText("Open to Summer 2027 internships", {
+        exact: true,
+      }),
     ).toBeVisible();
     await expect(page.getByText(/winter/i)).toHaveCount(0);
   });
@@ -74,6 +76,60 @@ test("navigates between every section", async ({ page }) => {
   }
 });
 
+test("server-renders content and exposes crawl metadata", async ({
+  request,
+}) => {
+  const response = await request.get("/");
+
+  expect(response.ok()).toBeTruthy();
+  const html = await response.text();
+
+  expect(html).toContain("Developer");
+  expect(html).toContain("Experience");
+  expect(html).toContain('property="og:title"');
+  expect(html).toContain('rel="canonical"');
+  expect(html).toContain("jobTitle");
+
+  const ogImage = await request.get("/opengraph-image");
+  expect(ogImage.ok()).toBeTruthy();
+  expect(ogImage.headers()["content-type"]).toContain("image/png");
+
+  const sitemap = await request.get("/sitemap.xml");
+  expect(sitemap.ok()).toBeTruthy();
+  expect(await sitemap.text()).toContain("https://williamgalvin.me");
+
+  const robots = await request.get("/robots.txt");
+  expect(robots.ok()).toBeTruthy();
+  expect(await robots.text()).toContain("sitemap.xml");
+});
+
+test("deep links select a section", async ({ page }) => {
+  await page.goto("/#projects");
+
+  await expect(
+    page.getByRole("heading", { name: "What I've made", exact: true }),
+  ).toBeInViewport();
+  await expect(
+    navigation(page).getByRole("link", { name: "Projects", exact: true }),
+  ).toHaveAttribute("aria-current", "page");
+});
+
+test("removes inactive panels from the tab order", async ({ page }) => {
+  await openHome(page);
+
+  const panels = page.locator("main > div > ul > li");
+
+  await expect(panels.nth(0)).not.toHaveAttribute("inert", "");
+  await expect(panels.nth(1)).toHaveAttribute("inert", "");
+  await expect(panels.nth(1)).toHaveAttribute("aria-hidden", "true");
+
+  await goToSection(page, "Experience");
+
+  await expect(panels.nth(0)).toHaveAttribute("inert", "");
+  await expect(panels.nth(1)).not.toHaveAttribute("inert", "");
+  await expect(panels.nth(1)).toHaveAttribute("aria-hidden", "false");
+});
+
 test("hero button navigates to projects", async ({ page }) => {
   await openHome(page);
 
@@ -85,7 +141,7 @@ test("hero button navigates to projects", async ({ page }) => {
     page.getByRole("heading", { name: "What I've made", exact: true }),
   ).toBeInViewport();
   await expect(
-    navigation(page).getByRole("button", { name: "Projects", exact: true }),
+    navigation(page).getByRole("link", { name: "Projects", exact: true }),
   ).toHaveAttribute("aria-current", "page");
 });
 
@@ -202,11 +258,11 @@ test.describe("mobile navigation", () => {
     await expect(menu).toHaveAttribute("aria-expanded", "true");
     await expect(panel).toBeVisible();
     await expect(
-      panel.getByRole("button", { name: "Home", exact: true }),
+      panel.getByRole("link", { name: "Home", exact: true }),
     ).toHaveAttribute("aria-current", "page");
 
     await panel
-      .getByRole("button", { name: "Experience", exact: true })
+      .getByRole("link", { name: "Experience", exact: true })
       .click();
 
     await expect(menu).toHaveAttribute("aria-expanded", "false");

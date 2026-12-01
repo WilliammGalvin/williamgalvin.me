@@ -7,6 +7,7 @@ const ContactSection = () => {
   return (
     <SectionWrapper
       title={{
+        eyebrow: "07 / Contact",
         header: "Get in touch",
         description:
           "I'm looking for Summer 2027 internships in systems and trading infrastructure. Email is the fastest way to reach me.",

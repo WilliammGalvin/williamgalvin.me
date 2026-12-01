@@ -10,17 +10,16 @@ Personal portfolio site for William Galvin: a single-page Next.js App Router app
 - Focused typecheck: `npm run typecheck` (`next typegen` then `tsc`; works on a fresh clone)
 - Lint: `npm run lint` (ESLint 9 flat config in `eslint.config.mjs`; `.eslintrc.json` is obsolete)
 - Tests: `npm test` (Playwright; specs in `tests/portfolio.spec.ts`, config auto-starts dev on `localhost:3000`). First run needs `npx playwright install chromium`.
-- No CI workflows are configured.
+- CI: `.github/workflows/ci.yml` runs install, lint, typecheck, Playwright, and build on `main`, `develop`, and PRs.
 
 ## Architecture
 
-- `src/app/layout.tsx` is the server root layout (fonts, metadata, global CSS). `src/app/page.tsx` is the only route and is `"use client"`.
-- The page is a horizontal slider, not stacked sections: every nav section is mounted as a `<li>` and the whole list is translated by `vw`. Each panel scrolls independently inside a fixed-height viewport.
-- Section order is duplicated in `page.tsx` via the parallel `linkTitles` and `linkComponents` arrays. Keep them index-aligned; adding/reordering a tab requires updating both arrays.
-- `src/components/sections/*` are page panels; `src/components/*` holds shared UI. `src/hooks/useNav.tsx` owns the selected section and `src/hooks/useScreen.tsx` owns responsive checks.
-- `changeLinkByTitle` matches titles case-insensitively and returns `-1` on a miss, so section titles must match the `linkTitles` entries.
-- `useScreen(max?)` returns functions (`hasWindowSizeInitalized()`, `isMobile()`), not booleans. Default mobile cutoff is 550px; callers override it (page: 800, projects: 1380, project cards: 375).
-- `page.tsx` gates rendering on `hasWindowSizeInitalized()`, so the page renders nothing server-side and stays blank until the client effect runs. Keep metadata/static content in `layout.tsx`; do not rely on SSR for section content.
+- `src/app/layout.tsx` is the server root layout (fonts, metadata, theme init, JSON-LD, global CSS). `src/app/page.tsx` is the only route and is `"use client"`, but it is server-rendered: do not reintroduce a window-size gate around the page.
+- The page is a horizontal slider, not stacked sections: every nav section is mounted as a `<li>` and the whole list is translated by `vw`. Each panel scrolls independently inside a fixed-height viewport. Inactive panels get `inert` + `aria-hidden`; preserve that for accessibility.
+- Section order is duplicated in `page.tsx` via the parallel `linkTitles` and `linkComponents` arrays. Keep them index-aligned; adding/reordering a tab requires updating both arrays. Nav links are real `#section` anchors, and `useNav` pushes/syncs the hash.
+- `src/components/sections/*` are page panels; `src/components/*` holds shared UI. `src/hooks/useNav.tsx` owns selection, history/hash sync, and last-selected state.
+- `changeLinkByTitle` updates the URL hash via `pushState` and matches titles case-insensitively; section titles must match the `linkTitles` entries.
+- Responsive behavior is CSS-driven (`min-[800px]` nav/hero, `max-[1379px]` project note, `max-[375px]` details). Avoid adding a client-only viewport hook; there was one before and it broke SSR.
 - Styling is Tailwind 3 plus `src/styles/globals.css`; the 3D name cube lives in `src/styles/cube.css`. Use the `@/*` alias for `src/*`.
 
 ## Theming and UI
@@ -33,8 +32,9 @@ Personal portfolio site for William Galvin: a single-page Next.js App Router app
 ## Content and data
 
 - Page copy is hardcoded inside the section components; there is no CMS.
-- Projects and articles are fetched client-side from `public/projects.json` and `public/medium_articles.json`. Their shapes are the local types `ProjectData` (exported from `ProjectsSection.tsx`) and `Article` (in `ArticlesSection.tsx`).
-- A project's `category` must match an entry in `projectCategories` in `src/components/ProjectCard.tsx`; unknown values silently omit the category badge.
+- Projects and articles are imported at build time from `public/projects.json` and `public/medium_articles.json`. Their shapes are the local types `ProjectData` (exported from `ProjectsSection.tsx`) and `Article` (in `ArticlesSection.tsx`).
+- `src/app/opengraph-image.tsx`, `sitemap.ts`, and `robots.ts` provide SEO/crawl metadata. Keep their absolute URLs on `https://williamgalvin.me`.
+- A project's `category` must match an entry in `projectCategories` in `src/components/ProjectCard.tsx`; unknown values fall back to a neutral "Project" cover label.
 - Static assets are in `public/` (`resume.pdf`, project/article JSON, `swirl_arrow.png`). References to the resume must stay `/resume.pdf`.
 - `next-env.d.ts` and `.next/` are generated and gitignored; don't edit or commit them.
 

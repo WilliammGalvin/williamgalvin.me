@@ -7,6 +7,7 @@ import ThemeToggle from "./ThemeToggle";
 
 type NavLinks = {
   title: string;
+  href: string;
   component: React.ReactNode;
 }[];
 
@@ -14,12 +15,10 @@ const Navbar = ({
   links,
   isSelected,
   changeLinkByIndex,
-  isMobile,
 }: {
   links: NavLinks;
   isSelected: (index: number) => boolean;
   changeLinkByIndex: (index: number) => void;
-  isMobile: () => boolean;
 }) => {
   const [isDropdownOpen, setIsDropdownOpen] = useState<boolean>(false);
 
@@ -39,7 +38,7 @@ const Navbar = ({
   return (
     <>
       <motion.div
-        className={`fixed inset-0 z-10 bg-black ${
+        className={`fixed inset-0 z-10 bg-black min-[800px]:hidden ${
           isDropdownOpen ? "pointer-events-auto" : "pointer-events-none"
         }`}
         aria-hidden="true"
@@ -51,19 +50,28 @@ const Navbar = ({
         }}
       />
 
-      <nav className="sticky top-0 left-0 z-20 flex h-16 w-full items-center justify-between border-b-2 border-line bg-canvas/85 px-5 backdrop-blur-md sm:px-8">
-        <button
-          type="button"
-          onClick={() => changeLinkByIndex(0)}
-          className="text-base font-semibold tracking-tight transition-colors hover:text-accent"
-        >
-          William Galvin
-        </button>
+      <nav
+        aria-label="Primary"
+        className="sticky top-0 left-0 z-20 border-b-2 border-line bg-canvas/85 backdrop-blur-md"
+      >
+        <div className="mx-auto grid h-16 w-full max-w-7xl grid-cols-[1fr_auto_1fr] items-center gap-x-4 px-5 sm:px-8">
+          <a
+            href="#home"
+            onClick={(event) => {
+              event.preventDefault();
+              changeLinkByIndex(0);
+            }}
+            aria-current={isSelected(0) ? "page" : undefined}
+            className="col-start-1 justify-self-start text-base font-semibold tracking-tight transition-colors hover:text-accent"
+          >
+            William Galvin
+          </a>
 
-        <div className="flex items-center gap-x-4">
-          {isMobile() ? (
-            <>
-              <ThemeToggle />
+          <FullNavOptions {...{ links, changeLinkByIndex, isSelected }} />
+
+          <div className="col-start-3 flex items-center justify-self-end gap-x-1">
+            <ThemeToggle />
+            <div className="min-[800px]:hidden">
               <MobileNavOptions
                 {...{
                   links,
@@ -73,13 +81,8 @@ const Navbar = ({
                   isSelected,
                 }}
               />
-            </>
-          ) : (
-            <>
-              <FullNavOptions {...{ links, changeLinkByIndex, isSelected }} />
-              <ThemeToggle />
-            </>
-          )}
+            </div>
+          </div>
         </div>
       </nav>
     </>
@@ -96,13 +99,19 @@ const FullNavOptions = ({
   isSelected: (index: number) => boolean;
 }) => {
   return (
-    <motion.ul layout className="flex items-center gap-x-7">
+    <motion.ul
+      layout
+      className="col-start-2 hidden items-center gap-x-7 justify-self-center min-[800px]:flex"
+    >
       {links.map((link, i) => {
         return (
-          <li key={i} className="relative">
-            <motion.button
-              type="button"
-              onClick={() => changeLinkByIndex(i)}
+          <li key={link.title} className="relative">
+            <a
+              href={link.href}
+              onClick={(event) => {
+                event.preventDefault();
+                changeLinkByIndex(i);
+              }}
               aria-current={isSelected(i) ? "page" : undefined}
               className={`relative text-sm transition-colors ${
                 isSelected(i)
@@ -111,12 +120,12 @@ const FullNavOptions = ({
               }`}
             >
               {link.title}
-            </motion.button>
+            </a>
 
             {isSelected(i) && (
               <motion.div
                 layoutId="navLinkSelected"
-                className="absolute left-1/2 -translate-x-1/2 size-[6px] rounded-full bg-accent"
+                className="absolute left-1/2 size-[6px] -translate-x-1/2 rounded-full bg-accent"
                 style={{
                   top: "calc(100% + 3px)",
                 }}
@@ -142,7 +151,11 @@ const MobileNavOptions = ({
   toggleDropdown: () => void;
   isSelected: (index: number) => boolean;
 }) => {
-  const onMobileLinkClicked = (index: number) => {
+  const onMobileLinkClicked = (
+    event: React.MouseEvent<HTMLAnchorElement>,
+    index: number,
+  ) => {
+    event.preventDefault();
     toggleDropdown();
     changeLinkByIndex(index);
   };
@@ -196,10 +209,10 @@ const MobileNavOptions = ({
       >
         {links.map((link, i) => {
           return (
-            <li key={i}>
-              <motion.button
-                type="button"
-                onClick={() => onMobileLinkClicked(i)}
+            <li key={link.title}>
+              <motion.a
+                href={link.href}
+                onClick={(event) => onMobileLinkClicked(event, i)}
                 aria-current={isSelected(i) ? "page" : undefined}
                 tabIndex={isDropdownOpen ? 0 : -1}
                 className={`flex w-full items-center gap-x-3 rounded-lg px-3 py-2 text-left text-base transition-colors ${
@@ -211,7 +224,7 @@ const MobileNavOptions = ({
               >
                 <FiArrowRight aria-hidden="true" />
                 {link.title}
-              </motion.button>
+              </motion.a>
             </li>
           );
         })}

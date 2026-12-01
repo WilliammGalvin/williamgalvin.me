@@ -4,7 +4,7 @@
 
 My personal portfolio page outlining my experience, my skills, my education, and how to get in contact with me.
 
-The site defaults to light mode, with a light/dark toggle in the navigation that remembers your choice.
+The site defaults to light mode, with a light/dark toggle in the navigation that remembers your choice. Sections are deep-linkable via hashes such as `/#projects`.
 
 ## Development
 
@@ -39,4 +39,4 @@ npm test
 
 Playwright starts the Next.js dev server automatically on `http://localhost:3000` (or reuses an existing one).
 
-Projects and articles are loaded from `public/projects.json` and `public/medium_articles.json`; page content lives in `src/components/sections/`.
+Projects and articles are imported at build time from `public/projects.json` and `public/medium_articles.json`; page content lives in `src/components/sections/`. CI runs lint, typecheck, Playwright, and build via `.github/workflows/ci.yml`.

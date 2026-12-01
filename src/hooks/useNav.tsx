@@ -1,19 +1,54 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 const useNav = (links: string[]) => {
   const [selectedIndex, setSelectedIndex] = useState<number>(0);
   const [lastSelectedIndex, setLastSelectedIndex] = useState<number>(0);
 
+  const selectIndex = useCallback(
+    (index: number) => {
+      if (index < 0 || index >= links.length) return;
+
+      setLastSelectedIndex(selectedIndex);
+      setSelectedIndex(index);
+    },
+    [links.length, selectedIndex],
+  );
+
+  useEffect(() => {
+    const syncFromHash = () => {
+      const slug = window.location.hash.replace(/^#/, "").toLowerCase();
+      if (!slug) return;
+
+      const index = links.findIndex(
+        (link) => link.toLowerCase() === slug.toLowerCase(),
+      );
+      if (index >= 0) selectIndex(index);
+    };
+
+    syncFromHash();
+    window.addEventListener("hashchange", syncFromHash);
+    window.addEventListener("popstate", syncFromHash);
+
+    return () => {
+      window.removeEventListener("hashchange", syncFromHash);
+      window.removeEventListener("popstate", syncFromHash);
+    };
+  }, [links, selectIndex]);
+
   const changeLinkByIndex = (index: number) => {
-    setLastSelectedIndex(selectedIndex);
-    setSelectedIndex(index);
+    selectIndex(index);
+
+    const slug = links[index]?.toLowerCase();
+    if (slug && window.location.hash !== `#${slug}`) {
+      window.history.pushState(null, "", `#${slug}`);
+    }
   };
 
   const changeLinkByTitle = (title: string) => {
     const titleIndex: number = links.findIndex(
-      (link) => link.toLowerCase() === title.toLowerCase()
+      (link) => link.toLowerCase() === title.toLowerCase(),
     );
 
     if (titleIndex < 0) {
@@ -21,8 +56,7 @@ const useNav = (links: string[]) => {
       return -1;
     }
 
-    setLastSelectedIndex(selectedIndex);
-    setSelectedIndex(titleIndex);
+    changeLinkByIndex(titleIndex);
   };
 
   const getCurrentLinkIndex = (): number => {

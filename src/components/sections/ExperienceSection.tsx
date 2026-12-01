@@ -52,6 +52,7 @@ const ExperienceSection = () => {
   return (
     <SectionWrapper
       title={{
+        eyebrow: "02 / Experience",
         header: "Experience",
         description:
           "Production work on a market-making desk — trading systems, release infrastructure, and the tooling around them.",
