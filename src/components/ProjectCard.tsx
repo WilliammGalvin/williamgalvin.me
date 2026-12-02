@@ -83,16 +83,18 @@ const ProjectCard = ({ props }: { props: ProjectData }) => {
           })}
         </ul>
 
-        {props.url && <LinkButton href={props.url}>View Link</LinkButton>}
+        <div className="flex flex-wrap gap-3">
+          {props.url && <LinkButton href={props.url}>View Link</LinkButton>}
 
-        {props.githubUrl && (
-          <LinkButton href={props.githubUrl}>
-            <span className="flex items-center gap-x-3">
-              <FaGithub aria-hidden="true" />
-              GitHub
-            </span>
-          </LinkButton>
-        )}
+          {props.githubUrl && (
+            <LinkButton href={props.githubUrl}>
+              <span className="flex items-center gap-x-3">
+                <FaGithub aria-hidden="true" />
+                GitHub
+              </span>
+            </LinkButton>
+          )}
+        </div>
       </div>
     </motion.div>
   );
