@@ -1,7 +1,7 @@
 [
   {
     "title": "dot.orchard",
-    "description": "A configuration format and dependency-free C++23 library for parsing, validating, and writing .orchard files, with schema validation, defaults, and generated C++ models.",
+    "description": "A configuration format and C++23 library for parsing, validating, and writing .orchard files. Centered around schema validation and type safety.",
     "githubUrl": "https://github.com/WilliammGalvin/dotorchard",
     "docsUrl": "https://dotorchard-docs.vercel.app/",
     "tags": ["C++", "CMake"],
