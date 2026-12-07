@@ -1,6 +1,6 @@
 "use client";
 
-import { FaGithub } from "react-icons/fa";
+import { FaBook, FaGithub } from "react-icons/fa";
 import { motion } from "framer-motion";
 import type { ProjectData } from "./sections/ProjectsSection";
 import LinkButton from "./LinkButton";
@@ -85,6 +85,15 @@ const ProjectCard = ({ props }: { props: ProjectData }) => {
 
         <div className="flex flex-wrap gap-3">
           {props.url && <LinkButton href={props.url}>View Link</LinkButton>}
+
+          {props.docsUrl && (
+            <LinkButton href={props.docsUrl}>
+              <span className="flex items-center gap-x-3">
+                <FaBook aria-hidden="true" />
+                Docs
+              </span>
+            </LinkButton>
+          )}
 
           {props.githubUrl && (
             <LinkButton href={props.githubUrl}>

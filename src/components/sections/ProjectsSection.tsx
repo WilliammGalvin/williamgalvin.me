@@ -13,6 +13,7 @@ export type ProjectData = {
   description: string;
   url?: string;
   githubUrl?: string;
+  docsUrl?: string;
   tags: string[];
   category: string;
 };

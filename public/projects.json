@@ -1,5 +1,13 @@
 [
   {
+    "title": "dot.orchard",
+    "description": "A configuration format and dependency-free C++23 library for parsing, validating, and writing .orchard files, with schema validation, defaults, and generated C++ models.",
+    "githubUrl": "https://github.com/WilliammGalvin/dotorchard",
+    "docsUrl": "https://dotorchard-docs.vercel.app/",
+    "tags": ["C++", "CMake"],
+    "category": "c-plus-plus"
+  },
+  {
     "title": "ull-benchmarking",
     "description": "A low-latency benchmarking library built on RDTSC cycle timing and a policy-based ring buffer, with a binary serialization format and a web dashboard for analyzing results.",
     "githubUrl": "https://github.com/WilliammGalvin/ull-benchmarking",
